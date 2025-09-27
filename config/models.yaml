@@ -1,0 +1,128 @@
+# Model Configuration Presets
+# Use these presets in your .env file by setting MODEL to the model ID
+
+models:
+  # Small Models (< 10B parameters)
+  llama-3.2-3b:
+    id: "meta-llama/Llama-3.2-3B-Instruct"
+    memory_required: "8GB"
+    recommended_gpu: "RTX 3060"
+    max_model_len: 8192
+    quantization: "none"
+    
+  mistral-7b:
+    id: "mistralai/Mistral-7B-Instruct-v0.2"
+    memory_required: "16GB"
+    recommended_gpu: "RTX 3070"
+    max_model_len: 32768
+    quantization: "none"
+
+  # Medium Models (10B - 30B parameters)
+  llama-3.1-8b:
+    id: "meta-llama/Llama-3.1-8B-Instruct"
+    memory_required: "20GB"
+    recommended_gpu: "RTX 3090"
+    max_model_len: 128000
+    quantization: "none"
+    
+  mixtral-8x7b:
+    id: "mistralai/Mixtral-8x7B-Instruct-v0.1"
+    memory_required: "48GB"
+    recommended_gpu: "A100-40GB"
+    max_model_len: 32768
+    quantization: "none"
+    tensor_parallel_size: 2
+
+  # Large Models (30B - 70B parameters)
+  llama-3.1-70b:
+    id: "meta-llama/Llama-3.1-70B-Instruct"
+    memory_required: "140GB"
+    recommended_gpu: "4x A100-40GB"
+    max_model_len: 128000
+    quantization: "none"
+    tensor_parallel_size: 4
+    
+  llama-3.1-70b-awq:
+    id: "TheBloke/Llama-3.1-70B-AWQ"
+    memory_required: "40GB"
+    recommended_gpu: "A100-40GB"
+    max_model_len: 4096
+    quantization: "awq"
+    tensor_parallel_size: 1
+
+  # Embedding Models
+  nomic-embed:
+    id: "nomic-ai/nomic-embed-text-v1"
+    memory_required: "4GB"
+    recommended_gpu: "RTX 3060"
+    max_model_len: 2048
+    quantization: "none"
+    
+  bge-m3:
+    id: "BAAI/bge-m3"
+    memory_required: "6GB"
+    recommended_gpu: "RTX 3060"
+    max_model_len: 8192
+    quantization: "none"
+
+  # Code Models
+  codellama-7b:
+    id: "codellama/CodeLlama-7b-Instruct-hf"
+    memory_required: "16GB"
+    recommended_gpu: "RTX 3070"
+    max_model_len: 16384
+    quantization: "none"
+    
+  deepseek-coder-33b:
+    id: "deepseek-ai/deepseek-coder-33b-instruct"
+    memory_required: "70GB"
+    recommended_gpu: "2x A100-40GB"
+    max_model_len: 16384
+    quantization: "none"
+    tensor_parallel_size: 2
+
+# GPU Configurations
+gpu_configs:
+  rtx_3060:
+    memory: "12GB"
+    compute_capability: "8.6"
+    recommended_batch_size: 8
+    
+  rtx_3070:
+    memory: "8GB"
+    compute_capability: "8.6"
+    recommended_batch_size: 4
+    
+  rtx_3090:
+    memory: "24GB"
+    compute_capability: "8.6"
+    recommended_batch_size: 16
+    
+  rtx_4090:
+    memory: "24GB"
+    compute_capability: "8.9"
+    recommended_batch_size: 32
+    
+  rtx_5090:
+    memory: "32GB"
+    compute_capability: "10.0"
+    recommended_batch_size: 64
+    optimizations:
+      - "NCCL_MIN_NRINGS=2"
+      - "NCCL_MAX_NRINGS=4"
+      - "NCCL_NET_GDR_LEVEL=5"
+    
+  a100_40gb:
+    memory: "40GB"
+    compute_capability: "8.0"
+    recommended_batch_size: 64
+    
+  a100_80gb:
+    memory: "80GB"
+    compute_capability: "8.0"
+    recommended_batch_size: 128
+    
+  h100:
+    memory: "80GB"
+    compute_capability: "9.0"
+    recommended_batch_size: 256

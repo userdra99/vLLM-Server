@@ -1,0 +1,22 @@
+# vLLM API Client Requirements
+
+# OpenAI client for API compatibility
+openai>=1.0.0
+
+# Optional: For LangChain integration
+langchain>=0.1.0
+langchain-openai>=0.0.5
+
+# Optional: For LlamaIndex integration  
+llama-index>=0.10.0
+llama-index-llms-openai>=0.1.0
+
+# Testing and development
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+httpx>=0.24.0
+
+# Utilities
+python-dotenv>=1.0.0
+requests>=2.31.0
+pydantic>=2.0.0
